@@ -1,0 +1,437 @@
+/* 1. Configuração de reset (Zera margem, espaçamento, borda) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Rolagem suave ao clicar nos links */
+    scroll-padding-top: 74px;
+    /* Compensa o menu fixo */
+}
+
+body {
+    color: #263138;
+    padding-top: 74px;
+    /* Espaçamento superior */
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* 2. Configurações do MENU - */
+
+.menu {
+    background-color: #ff9f72;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    height: 74px;
+    padding: 0 80px;
+    width: 100%;
+}
+
+.menu img {
+    display: block;
+}
+
+/* Configuração do Menu de Navegação */
+
+#nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+#nav-menu a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+    /* Transição de uma cor para outra */
+}
+
+#nav-menu a:hover {
+    color: #fc3b21;
+}
+
+/* 3. Configurações do Main - Conteúdo Principal */
+
+section {
+    min-height: calc(100vh - 74px);
+    padding: 48px 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+h1,
+h2 {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 32px;
+}
+
+/* Botões e links */
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 54px;
+}
+
+.botao {
+    display: inline-block;
+    background-color: #ff9f72;
+    color: #fff;
+    font: 600 20px 'Montserrat', sans-serif;
+    text-decoration: none;
+
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.link {
+    color: #ff7863;
+    text-underline-offset: 4px;
+    transition: color 0.3s;
+}
+
+/* Início */
+
+#inicio {
+    background: url("../img/shape.svg") no-repeat bottom / 100% 350px;
+    padding-bottom: 110px;
+}
+
+#inicio img {
+    width: 568px;
+    min-width: 0;
+}
+
+#inicio .texto {
+    max-width: 830px;
+}
+
+#inicio p {
+    margin-bottom: 30px;
+}
+
+#inicio .acoes {
+    margin-top: 78px;
+}
+
+/* Clínica */
+
+#clinica {
+    padding-top: 32px;
+    padding-bottom: 100px;
+}
+
+#clinica img {
+    width: 468px;
+    min-width: 0;
+}
+
+#clinica .texto {
+    max-width: 930px;
+}
+
+#clinica ul {
+    margin: 10px 0 40px 32px;
+}
+
+#clinica li {
+    margin-bottom: 10px;
+}
+
+/* Farmácia */
+
+#farmacia {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 92px;
+    text-align: center;
+}
+
+#farmacia img {
+    width: 554px;
+    margin-bottom: 68px;
+}
+
+#farmacia p {
+    max-width: 960px;
+}
+
+/* Contato */
+
+#contato {
+    gap: 138px;
+}
+
+#contato img {
+    width: 522px;
+    min-width: 0;
+}
+
+#contato form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 470px;
+    max-width: 100%;
+}
+
+#contato input,
+#contato textarea {
+    width: 100%;
+    font: 17px 'Montserrat', sans-serif;
+    color: #263138;
+
+    padding: 13px 12px;
+    margin: 6px 0 12px;
+    border: 1px solid #c4c4c4;
+    border-radius: 10px;
+}
+
+#contato textarea {
+    height: 68px;
+    resize: vertical;
+}
+
+#contato input:focus,
+#contato textarea:focus {
+    outline: 2px solid #ff9f72;
+}
+
+#contato .botao {
+    margin-top: 16px;
+}
+
+/* Dúvidas */
+
+#duvidas {
+    gap: 85px;
+    padding-bottom: 90px;
+}
+
+#duvidas img {
+    width: 577px;
+    min-width: 0;
+}
+
+#duvidas .texto {
+    width: 776px;
+}
+
+#duvidas details {
+    border: 2px solid #ff7863;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+#duvidas summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 22px 28px 22px 26px;
+    font-size: 18px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+
+#duvidas summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Setinha desenhada com bordas */
+#duvidas summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #ff7863;
+    border-bottom: 2px solid #ff7863;
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform 0.3s;
+}
+
+#duvidas details[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+#duvidas details p {
+    padding: 0 26px 22px;
+    font-size: 18px;
+}
+
+/* 4. Configurações do Rodapé */
+
+#rodape {
+    background-color: #ffe6dc;
+    padding: 62px 80px 64px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+}
+
+#rodape strong {
+    font-weight: 600;
+}
+
+#rodape ul {
+    list-style: none;
+}
+
+#rodape nav a,
+#rodape p {
+    color: #263138;
+    display: block;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+#rodape nav a:hover {
+    color: #fc3b21;
+}
+
+#rodape p a {
+    color: #ff7863;
+    text-decoration: none;
+}
+
+#rodape p a:hover {
+    text-decoration: underline;
+}
+
+#copyright {
+    background-color: #263138;
+    color: #fff;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 20px;
+
+    min-height: 71px;
+    padding: 16px;
+}
+
+#copyright strong {
+    font-weight: 600;
+}
+
+#copyright nav {
+    display: flex;
+    gap: 16px;
+}
+
+#copyright a {
+    color: #ff9f72;
+    text-decoration: none;
+}
+
+#copyright a:hover {
+    text-decoration: underline;
+}
+
+/* 5. Telas menores */
+
+@media (max-width: 1200px) {
+
+    section,
+    #contato,
+    #duvidas {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    #inicio,
+    #clinica,
+    #farmacia,
+    #duvidas {
+        padding-top: 48px;
+        padding-bottom: 64px;
+    }
+
+    #duvidas .texto {
+        width: 100%;
+        max-width: 776px;
+    }
+
+    #inicio {
+        background-size: 100% 180px;
+    }
+
+    #inicio .acoes {
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    html {
+        scroll-padding-top: 116px;
+    }
+
+    body {
+        padding-top: 116px;
+        font-size: 17px;
+    }
+
+    .menu {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        height: 116px;
+        padding: 0 12px;
+    }
+
+    #nav-menu ul {
+        gap: 14px;
+        font-size: 15px;
+    }
+
+    section {
+        padding: 40px 24px;
+    }
+
+    h1,
+    h2 {
+        font-size: 30px;
+    }
+
+    #copyright span {
+        display: none;
+    }
+
+    #rodape {
+        flex-direction: column;
+        padding: 40px 24px;
+    }
+}
